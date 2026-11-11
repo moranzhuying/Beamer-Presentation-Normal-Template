@@ -1,0 +1,270 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeYukina}[2026/08/27 Beamer theme by Yukina]
+
+% ================================================================
+% beamerthemeYukina.sty — 与「笔记写作」配套的 Beamer 主题
+% ----------------------------------------------------------------
+% 用法: \usetheme[light]{Yukina}  浅色模式 (白底, 默认)
+%       \usetheme[dark]{Yukina}   深色模式 (深底)
+%
+% 模块划分:
+%   I.   模式开关 (light / dark)
+%   II.  配色体系 (学术 11 色 + 背景/文字/强调色)
+%   III. 字体设置
+%   IV.  帧元素模板 (frametitle / footline / itemize / 标题页 / 节标题帧)
+%
+% 与「笔记写作」structure.sty 的对应关系:
+%   模块 IV 的 11 种学术配色原样保留;
+%   ctexset / titlesec / fancyhdr 由 Beamer 模板机制替代。
+% ================================================================
+
+
+% ================================================================
+% [模块 I] 模式开关
+% ================================================================
+% 浅色模式: 白底深字; 深色模式: 深底浅字, 主色自动亮化。
+\newif\ifyukinadark
+\DeclareOptionBeamer{dark}{\yukinadarktrue}
+\DeclareOptionBeamer{light}{\yukinadarkfalse}
+\ExecuteOptionsBeamer{light}
+\ProcessOptionsBeamer
+
+
+% ================================================================
+% [模块 II] 配色体系
+% ================================================================
+
+% -------- 2.1 学术 11 色 (与「笔记写作」4.2 节一致) --------
+% 蓝:定义  靛蓝:公理/元定理  青:假设  红:定理/警示
+% 橙:引理/算法  紫:命题/分析  绿:推论/例  茶:准则/约定
+% 黄:提示/注意  品红:习题  灰:证明/回答/注记/代码
+\definecolor{mainblue}{RGB}{25, 95, 170}
+\definecolor{mainindigo}{RGB}{65, 75, 160}
+\definecolor{mainteal}{RGB}{0, 125, 140}
+\definecolor{mainred}{RGB}{180, 45, 55}
+\definecolor{mainorange}{RGB}{210, 100, 25}
+\definecolor{mainpurple}{RGB}{115, 70, 155}
+\definecolor{maingreen}{RGB}{40, 125, 75}
+\definecolor{mainbrown}{RGB}{145, 90, 45}
+\definecolor{mainyellow}{RGB}{195, 135, 0}
+\definecolor{mainmagenta}{RGB}{190, 55, 95}
+\definecolor{maingray}{RGB}{80, 80, 80}
+
+% -------- 2.2 页面背景 / 文字 / 强调色 --------
+\ifyukinadark
+    \definecolor{backgroundcolor}{RGB}{22, 26, 34}      % 深蓝黑背景
+    \definecolor{textcolor}{RGB}{226, 230, 238}         % 浅灰文字
+    \definecolor{accentcolor}{RGB}{125, 180, 235}       % 亮蓝强调
+    \newcommand{\yukinac}[1]{#1!75!white}               % 主色亮化 (标题用)
+    \newcommand{\yukinabg}[1]{#1!30!backgroundcolor}    % 盒底: 主色混背景
+    \newcommand{\yukinaline}[1]{#1!40!backgroundcolor}  % 细线: 主色混背景
+\else
+    \definecolor{backgroundcolor}{RGB}{255, 255, 255}   % 白底
+    \definecolor{textcolor}{RGB}{30, 30, 30}            % 深灰文字
+    \definecolor{accentcolor}{RGB}{25, 95, 170}         % mainblue
+    \newcommand{\yukinac}[1]{#1}                        % 主色原样
+    \newcommand{\yukinabg}[1]{#1!7!white}               % 盒底: 主色!7!白
+    \newcommand{\yukinaline}[1]{#1!35!white}            % 细线: 主色!35!白
+\fi
+
+% -------- 2.3 Beamer 颜色映射 --------
+\setbeamercolor{background canvas}{bg=backgroundcolor}
+\setbeamercolor{normal text}{fg=textcolor}
+\setbeamercolor{structure}{fg=accentcolor}
+\setbeamercolor{frametitle}{fg=textcolor}
+\setbeamercolor{framesubtitle}{fg=textcolor!70!backgroundcolor}
+\setbeamercolor{title}{fg=accentcolor}
+\setbeamercolor{author}{fg=textcolor}
+\setbeamercolor{date}{fg=textcolor}
+\setbeamercolor{institute}{fg=textcolor}
+\setbeamercolor{footline}{fg=textcolor!55!backgroundcolor}
+\setbeamercolor{item}{fg=accentcolor}
+\setbeamercolor{caption name}{fg=accentcolor}
+\setbeamercolor{section in head/foot}{fg=accentcolor}            % 导航: 当前节
+\setbeamercolor{section in head/foot shaded}{fg=textcolor!45!backgroundcolor}  % 导航: 其他节
+\setbeamercolor{section in toc}{fg=textcolor}
+\setbeamercolor{section in toc shaded}{fg=textcolor!60!backgroundcolor}
+\setbeamercolor{subsection in toc}{fg=textcolor!75!backgroundcolor}
+
+
+% ================================================================
+% [模块 III] 字体设置
+% ================================================================
+% 正文与数学用衬线 (贴近书籍观感, 与笔记模板一致);
+% 西文使用默认 Latin Modern (Computer Modern 系, 等号无衬线);
+% 中文由 ctexbeamer 处理。如改用 Times 风格字体 (如 TeX Gyre Termes),
+% 注意其等号带衬线会使 \implies 等长双线箭头左端出现细黑线
+% (见 structure.sty 中 \Relbar 的历史修复说明)。
+\usefonttheme{serif}
+
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize, series=\mdseries}
+\setbeamerfont{title}{size=\Huge, series=\bfseries}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+
+
+% ================================================================
+% [模块 IV] 帧元素模板
+% ================================================================
+
+% -------- 4.1 frametitle: 左侧竖色条 + 标题 + 底部细线 --------
+\defbeamertemplate{frametitle}{yukina}{%
+  \noindent\vrule width 3pt height 1.3em depth 0.3em\hskip 8pt%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par%
+  \ifx\insertframesubtitle\empty\else
+    \vskip 2pt
+    \hskip 11pt{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}\par
+  \fi
+  \vskip 3pt
+  {\color{\yukinaline{accentcolor}}\hrule height 0.6pt}%
+  \vskip 6pt
+}
+\setbeamertemplate{frametitle}[yukina]
+
+% -------- 4.2 footline: 作者信息 (居中) + 进度条 --------
+% 结构 (自下而上):
+%   行 2 作者信息 : 作者 · 单位 · 日期 (均自动省略为空项) 居中, 右端页码 n/N;
+%   行 1 进度条   : 按 当前帧/总帧 比例填充主题色。
+% 说明: 页脚不再显示章节导航 (如需要可恢复 \insertsectionnavigationhorizontal)。
+\newif\ifyukina@shown
+\newsavebox{\yukina@footmeta}
+\newsavebox{\yukina@footnumber}
+\newlength{\yukina@footwidth}
+\newcommand{\yukina@show}[1]{%
+  \ifyukina@shown\ \textbar\ \fi
+  #1\yukina@showntrue
+}
+\defbeamertemplate{footline}{yukina}{%
+  % -- 行 2: 元信息限宽居中，页码独立保留原字号与右边距 --
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex]{footline}%
+    \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+    \sbox{\yukina@footnumber}{\insertframenumber/\inserttotalframenumber}%
+    \sbox{\yukina@footmeta}{%
+      \yukina@shownfalse
+      \ifx\beamer@shortauthor\empty\else\yukina@show{\insertshortauthor}\fi
+      \ifcsname beamer@shortinstitute\endcsname
+        \ifx\beamer@shortinstitute\empty\else\yukina@show{\insertshortinstitute}\fi
+      \fi
+      \ifx\beamer@shortdate\empty\else\yukina@show{\insertshortdate}\fi
+    }%
+    % 两侧对称预留页码宽度，元信息仍相对整页居中；超宽时等比缩小。
+    \setlength{\yukina@footwidth}{\dimexpr\paperwidth-32pt-2\wd\yukina@footnumber\relax}%
+    \hbox to \paperwidth{%
+      \hskip\dimexpr16pt+\wd\yukina@footnumber\relax
+      \hbox to \yukina@footwidth{\hfil
+        \ifdim\wd\yukina@footmeta>\yukina@footwidth
+          \resizebox{\yukina@footwidth}{!}{\usebox{\yukina@footmeta}}%
+        \else
+          \usebox{\yukina@footmeta}%
+        \fi
+      \hfil}%
+      \hskip 8pt
+      \usebox{\yukina@footnumber}%
+      \hskip 8pt
+    }%
+  \end{beamercolorbox}%
+  % -- 行 1: 进度条 --
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt]{progress bar}%
+    \hbox to \paperwidth{%
+      \color{\yukinac{accentcolor}}%
+      \leaders\hrule height 2pt\hskip\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax
+      \color{\yukinaline{accentcolor}}%
+      \leaders\hrule height 2pt\hfill
+    }%
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{footline}[yukina]
+
+% -------- 4.3 目录帧编号 (1. 基础帧 / 1.1 基础排版) --------
+% 注意: section 用 sections numbered, subsection 需用 subsections numbered 才有编号。
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}[subsections numbered]
+
+% -------- 4.4 导航符号: 隐藏 (右下角图标不需要时) --------
+\setbeamertemplate{navigation symbols}{}
+
+% -------- 4.4 itemize: 沿用笔记模板符号 ◆ ▷ ∗ --------
+\setbeamertemplate{itemize item}{$\diamond$}
+\setbeamertemplate{itemize subitem}{$\triangleright$}
+\setbeamertemplate{itemize subsubitem}{$\ast$}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+\setbeamertemplate{enumerate subsubitem}{\insertsubsubenumlabel.}
+
+% -------- 4.5 标题页: 居中, 标题主色; 作者/日期/机构为空时自动省略 --------
+% 判空不能一律用 \ifx...\empty:
+%   \insertdate 、\insertinstitute 在字段为空时确为空宏 (beamer 显式 \def 成 {});
+%   但 \insertauthor 不是——beamer 把它定义成
+%       \def\inst{\beamer@insttitle}\def\and{\beamer@andtitle}#2
+%   即使 #2 为空, 宏体里那两个 \def 仍在, 所以 \ifx\insertauthor\empty 恒为假,
+%   作者为空时也照旧留出 1.2em 竖向间距。
+% 故三个字段统一改用「内容盒宽度是否为 0」判空; 测宽盒里把 \\ 置为 \relax 以容忍
+% 作者/机构里的 \and 换行 (空字段不含 \and, 宽度必为 0, 不会误判)。
+% 标题页只看完整字段 (作者/机构全名), 短字段仅决定页脚是否显示, 两者互不影响。
+\newsavebox{\yukina@titlefield}
+\defbeamertemplate{title page}{yukina}{%
+  \centering
+  \vfill
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+  \sbox{\yukina@titlefield}{\let\\\relax\usebeamerfont{author}\insertauthor}%
+  \ifdim\wd\yukina@titlefield>\z@
+    \vskip 1.2em
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+  \fi
+  \sbox{\yukina@titlefield}{\let\\\relax\usebeamerfont{date}\insertdate}%
+  \ifdim\wd\yukina@titlefield>\z@
+    \vskip 0.6em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+  \fi
+  \sbox{\yukina@titlefield}{\let\\\relax\usebeamerfont{institute}\insertinstitute}%
+  \ifdim\wd\yukina@titlefield>\z@
+    \vskip 0.6em
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+  \fi
+  \vfill
+}
+\setbeamertemplate{title page}[yukina]
+
+% -------- 4.6 图片标题: 小字号, 名称主色 --------
+\setbeamertemplate{caption}{\insertcaption}
+\setbeamerfont{caption}{size=\scriptsize}
+
+% -------- 4.7 部分/节/小节标题帧: 各层级开头自动插入, 显示编号 --------
+% 不需要某级标题帧时, 在 main.tex 导言区写对应 \AtBeginXXX{} 即可关闭。
+
+% -- Part 标题帧: 第 1 部分 标题 --
+% 注意: \AtBeginPart 不支持 [] 可选参数 (与 AtBeginSection/AtBeginSubsection 不同)。
+\AtBeginPart{%
+  \begin{frame}[plain,noframenumbering]
+    \centering
+    \vfill
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{structure}%
+     第\insertpartnumber 部分\quad\insertpart\par}
+    \vfill
+  \end{frame}
+}
+
+% -- Section 标题帧: 1. 标题 --
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \centering
+    \vfill
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{structure}%
+     \insertsectionnumber.\quad\insertsectionhead\par}
+    \vfill
+  \end{frame}
+}
+
+% -- Subsection 标题帧: 1.1 标题 --
+\AtBeginSubsection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \centering
+    \vfill
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{structure}%
+     \insertsectionnumber.\insertsubsectionnumber\quad\insertsubsectionhead\par}
+    \vfill
+  \end{frame}
+}
