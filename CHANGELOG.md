@@ -1,10 +1,22 @@
 # 更新日志 (ChangeLog)
 
-**版本日期**: 2026-11-12
-**上一版日期**: 2026-10-17
+**版本日期**: 2026-12-14
+**上一版日期**: 2026-11-12
 **当前状态**: 模板 v1.0 已完成全部功能并推送 GitHub（Beamer-Presentation-Normal-Template）
 
 ---
+
+## 2026-12-14 更新概览
+
+符号库与 `Math-Note` 对齐，补齐常用记号并删除未用的重复宏。
+
+### 优化与改进
+
+* **新增**：`\B`、`\S`、`\norm`、`\vect`、`\Mul`、`\algmult`、`\geomult`、`\Gal`、`\U`、`\HH`、
+  `\j`、`\k`、`\Trig`；射影族 `\Proj`/`\RP`/`\CP`/`\PSL`…`\PSp`；拓扑族
+  `\dist`/`\diam`/`\osc`/`\Homeo`/`\conv`/`\balconv`/`\rint` 等
+* **删除**：`\dr`、`\str`、`\tg`、`\ctg`、`\tw`、`\orbit`、`\Grp`、`\SymBil`、`\AntiBil`
+* **改动**：`\Mat` 由 `\operatorname{Mat}` 改为 `\mathbf{M}`，与笔记模板一致
 
 ## 2026-11-12 更新概览
 
