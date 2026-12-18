@@ -1,0 +1,207 @@
+% macros.tex — 数学符号定义库（原模块 IV）
+% 由 main.tex 在 \usetheme 之后、\makeatletter ... \makeatother 之间 \input 载入（须 XeLaTeX）。
+% 必须先加载主题 Yukina。
+
+% ================================================================
+% [模块 IV] 数学符号定义库
+% ================================================================
+% 与「笔记写作」模块 VI 完全一致, 直接复用。
+
+% -------- 4.1 代数 --------
+\newcommand{\N}{\mathbb{N}}              % 自然数集
+\newcommand{\Z}{\mathbb{Z}}              % 整数集
+\newcommand{\Q}{\mathbb{Q}}              % 有理数集
+\newcommand{\R}{\mathbb{R}}              % 实数集
+\newcommand{\C}{\mathbb{C}}              % 复数集
+\newcommand{\K}{\mathbb{K}}              % 域
+\newcommand{\F}{\mathbb{F}}              % 有限域
+\renewcommand{\emptyset}{\varnothing}    % 更美观的空集
+\renewcommand{\Re}{\operatorname{Re}}    % 实部（覆盖内核的花体命令）
+\renewcommand{\Im}{\operatorname{Im}}    % 虚部（覆盖内核的花体命令）
+\renewcommand{\i}{\mathrm{i}}            % 虚数单位（覆盖内核的点 i）
+\newcommand{\fin}{\operatorname{Fin}}    % 有限
+\newcommand{\Coll}{\operatorname{Coll}}  % 集合族/集合汇集
+\newcommand{\FuncRel}{\operatorname{FuncRel}} % 函数关系
+\newcommand{\PFunc}{\operatorname{PFunc}} % 偏函数
+\newcommand{\Eq}{\operatorname{Eq}}      % 等价关系
+\newcommand{\id}{\operatorname{id}}      % 恒等变换
+\newcommand{\rank}{\operatorname{rank}}  % 秩
+\newcommand{\nul}{\operatorname{nul}}    % 零度 (Nullity)
+\newcommand{\Nul}{\operatorname{Nul}}    % 零空间
+\newcommand{\dom}{\operatorname{dom}}    % 定义域
+\newcommand{\im}{\operatorname{im}}      % 像 (Image)
+\newcommand{\coim}{\operatorname{coim}}  % 陪像
+\newcommand{\coker}{\operatorname{coker}}% 陪核
+\newcommand{\tr}{\operatorname{tr}}      % 迹 (Trace)
+\newcommand{\Tr}{\operatorname{Tr}}      % 迹 (大写)
+\newcommand{\diag}{\operatorname{diag}}  % 对角矩阵
+\newcommand{\codim}{\operatorname{codim}}% 余维数
+\newcommand{\row}{\operatorname{row}}    % 行空间
+\newcommand{\col}{\operatorname{col}}    % 列空间
+\newcommand{\Mat}{\mathbf{M}}             % 矩阵空间（与 Math-Note 一致）
+\newcommand{\am}{\operatorname{AM}}      % 代数重数
+\newcommand{\gm}{\operatorname{GM}}      % 几何重数
+\newcommand{\Ann}{\operatorname{Ann}}    % 零化子 (Annihilator)
+\newcommand{\Char}{\operatorname{Char}}  % 特征 (Characteristic)
+\newcommand{\Min}{\operatorname{Min}}    % 最小多项式
+\newcommand{\piv}{\operatorname{piv}}    % 主元指数
+\newcommand{\Hom}{\operatorname{Hom}}    % 态射集
+\newcommand{\End}{\operatorname{End}}    % 自同态
+\newcommand{\Aut}{\operatorname{Aut}}    % 自同构
+\newcommand{\Isom}{\operatorname{Isom}}  % 同构
+\newcommand{\lcm}{\operatorname{lcm}}    % 最小公倍数
+\newcommand{\ord}{\operatorname{ord}}    % 阶 (Order)
+\newcommand{\op}{\operatorname{op}}      % 反对偶
+\newcommand{\Frac}{\operatorname{Frac}}  % 分式域
+\newcommand{\tor}{\operatorname{tor}}    % 挠
+\newcommand{\res}{\operatorname{res}}    % 残数/限制
+\newcommand{\rad}{\operatorname{rad}}    % 根
+\newcommand{\sign}{\operatorname{sign}}  % 符号函数
+\newcommand{\sgn}{\operatorname{sgn}}    % 符号函数
+\newcommand{\inv}{\operatorname{inv}}    % 逆/不变
+\newcommand{\ev}{\operatorname{ev}}      % 赋值映射
+\newcommand{\Equ}{\operatorname{Equ}}    % 等价关系类
+\newcommand{\Res}{\operatorname{Res}}    % 结式,限制积
+\newcommand{\Rat}{\operatorname{Rat}}    % 有理性
+\newcommand{\aplus}{\mathbin{\bm{+}}}    % 粗体加号（代数重数等）
+\newcommand{\aminus}{\mathbin{\bm{-}}}   % 粗体减号
+\newcommand{\Der}{\operatorname{Der}}    % 导子
+\newcommand{\Lib}{\operatorname{Lib}}    % 自由对象相关记号
+\newcommand{\Libas}{\operatorname{Libas}}   % 自由代数相关记号
+\newcommand{\Libasc}{\operatorname{Libasc}} % 自由结合代数相关记号
+\newcommand{\Stab}{\operatorname{Stab}}  % 稳定子
+\newcommand{\Fix}{\operatorname{Fix}}    % 不动点集
+\newcommand{\Ind}{\operatorname{Ind}}    % 诱导表示
+\newcommand{\Ad}{\operatorname{Ad}}      % 伴随表示
+\newcommand{\ad}{\operatorname{ad}}      % 伴随
+\newcommand{\Inn}{\operatorname{Inn}}    % 内同构群
+\newcommand{\Int}{\operatorname{Int}}    % 内自同构
+\newcommand{\Mo}{\operatorname{Mo}}      % 幺半群相关记号
+\newcommand{\Mag}{\operatorname{Mag}}    % 原群 (magma)
+\newcommand{\Core}{\operatorname{Core}}  % 核心/正规核
+% 数学样式感知的大算子：见下方 ⚠️ 的定位说明，再按 1.5 倍缩放。旧写法把 \scalebox{1.5} 固定套在 \hbox 上，
+% 行内/上标/二重上标都恒为 7.50002pt，不随数学样式缩小。
+% display/text 与旧版完全一致（宽 7.50002pt），script / scriptscript 依次缩小。
+% ⚠️ \mathchoice 要放进 \mathop 的参数里，不能放在最外层：放最外层时
+%    \bigast 直接展开成 \mathchoice{…\mathop{…}…}，\limits 失去宿主，
+%    实测 \bigast\limits 报「Limit controls must follow a math operator」
+%    （Algebra 笔记里就有这种写法）；而放进 \vcenter 的 \hbox 又看不到
+%    当前样式（三档恒为 7.50002pt）。折中即下面这种写法。
+\newcommand{\yukina@bigopaux}[2]{%
+    \vcenter{\hbox{\scalebox{1.5}{$#1 #2$}}}}
+\newcommand{\yukina@bigop}[1]{%
+    \mathop{\mathchoice
+        {\yukina@bigopaux{\displaystyle}{#1}}%
+        {\yukina@bigopaux{\textstyle}{#1}}%
+        {\yukina@bigopaux{\scriptstyle}{#1}}%
+        {\yukina@bigopaux{\scriptscriptstyle}{#1}}}\displaylimits}
+\newcommand{\bigast}{\yukina@bigop{\ast}}          % 大星号算子
+\newcommand{\bigtop}{\yukina@bigop{\top}}          % 大 top 算子
+\newcommand{\bigbot}{\yukina@bigop{\bot}}          % 大 bot 算子
+\newcommand{\bigboxplus}{\yukina@bigop{\boxplus}}  % 大盒加算子
+\newcommand{\Shuffle}{\operatorname{Sf}} % shuffle 运算
+\newcommand{\Pol}{\operatorname{Pol}}    % 多项式空间
+\newcommand{\mult}{\operatorname{mult}}  % 重数
+\newcommand{\Ratio}{\operatorname{Ratio}} % 比率/商
+\newcommand{\cont}{\operatorname{cont}}  % 多项式的容度
+\newcommand{\Com}{\operatorname{Com}}    % 交换子
+\newcommand{\Eig}{\operatorname{Eig}}    % 特征空间
+\newcommand{\GEig}{\operatorname{GEig}}  % 广义特征空间
+\newcommand{\Gram}{\operatorname{Gram}}  % Gram 矩阵
+\newcommand{\Sesq}{\operatorname{Sesq}}  % 半双线性形式
+\newcommand{\Tens}{\operatorname{Tens}}  % 交替张量
+\newcommand{\Alt}{\operatorname{Alt}}    % 交替张量
+\newcommand{\Sym}{\operatorname{Sym}}    % 对称张量
+\newcommand{\Bil}{\operatorname{Bil}}    % 双线性形式
+\newcommand{\Mult}{\operatorname{Mult}}  % 多重映射
+\newcommand{\pr}{\operatorname{pr}}      % 投影 (Projection)
+\newcommand{\adj}{\operatorname{adj}}    % 矩阵的古典伴随
+\newcommand{\cf}{\operatorname{cf}}      % 矩阵的余子式矩阵
+\newcommand{\Norm}{\operatorname{N}}     % 范数/域范数
+\newcommand{\Pc}{\operatorname{Pc}}      % 特征多项式
+
+% ---- 以下与 Math-Note 符号库统一（2026-11-29，来源 Template/Math-Note/structure.sty）----
+\newcommand{\B}{\mathbb{B}}              % 球（boule）
+\renewcommand{\S}{\mathbb{S}}            % 球面（sphère）；覆盖内核的 § 符号
+\newcommand{\norm}[1]{\left\|#1\right\|} % 范数（自适应双竖线，\norm{x}）
+\newcommand{\vect}{\operatorname{vec}}   % 向量化
+\newcommand{\Mul}{\operatorname{Mul}}         % 多重线性记号
+\newcommand{\algmult}{\operatorname{AlgMult}} % 代数重数
+\newcommand{\geomult}{\operatorname{GeoMult}} % 几何重数
+\newcommand{\Gal}{\operatorname{Gal}}    % Galois群
+\newcommand{\U}{\mathbb{U}}    % 复单位圆周群
+\newcommand{\HH}{\mathbb{H}}    % R上的四元数除环
+\renewcommand{\j}{\operatorname{j}}    % 四元数的标准基的第三分量
+\renewcommand{\k}{\operatorname{k}}    % 四元数的标准基的第三分量
+\newcommand{\Trig}{\operatorname{Trig}}    % 三角多项式代数
+
+% -------- 4.2 几何 --------
+\newcommand{\Vol}{\operatorname{Vol}}    % 体积
+\newcommand{\OrdB}{\operatorname{OrdB}}  % 有序基
+\newcommand{\Tran}{\operatorname{Tran}}  % 转移矩阵
+\newcommand{\Aff}{\operatorname{Aff}}    % 仿射空间
+\newcommand{\Gr}{\operatorname{Gr}}      % 格拉斯曼流形
+\newcommand{\Pf}{\operatorname{Pf}}      % Pfaffian
+\newcommand{\Sp}{\operatorname{Sp}}      % 辛群
+\newcommand{\SU}{\operatorname{SU}}      % 特殊酉群
+\newcommand{\SO}{\operatorname{SO}}      % 特殊正交群
+\newcommand{\GL}{\operatorname{GL}}      % 一般线性群
+\newcommand{\SL}{\operatorname{SL}}      % 特殊线性群
+\newcommand{\GU}{\operatorname{GU}}      % 相似变换群
+\newcommand{\GSU}{\operatorname{GSU}}    % 特殊相似变换群
+\newcommand{\PGL}{\operatorname{PGL}}    % 一般线性群的投影化
+\newcommand{\ind}{\operatorname{ind}}    % 指数
+\newcommand{\Dir}{\operatorname{Dir}}    % 方向
+\newcommand{\Herm}{\operatorname{Herm}}  % Hermitian 形式
+\newcommand{\SHerm}{\operatorname{SHerm}}% 对称 Hermitian 形式
+\newcommand{\AHerm}{\operatorname{AHerm}}% 反 Hermitian 形式
+\newcommand{\Quad}{\operatorname{Quad}}  % 二次型
+\newcommand{\Disp}{\operatorname{Disp}}  % 位移
+\newcommand{\Sim}{\operatorname{Sim}}    % 相似变换
+\newcommand{\Cl}{\operatorname{Cl}}      % Clifford 代数/闭包
+\newcommand{\Spin}{\operatorname{Spin}}  % Spin 群
+
+% ---- 以下与 Math-Note 符号库统一（2026-11-29，来源 Template/Math-Note/structure.sty）----
+\newcommand{\Proj}{\mathbb{P}}               % 射影空间（通用）
+\newcommand{\RP}{\R\mathbb{P}}               % 实射影空间
+\newcommand{\CP}{\C\mathbb{P}}               % 复射影空间
+\newcommand{\PSL}{\operatorname{PSL}}    % 射影特殊线性群
+\newcommand{\PO}{\operatorname{PO}}      % 射影正交群
+\newcommand{\PSO}{\operatorname{PSO}}    % 射影特殊正交群
+\newcommand{\PU}{\operatorname{PU}}      % 射影酉群
+\newcommand{\PSU}{\operatorname{PSU}}    % 射影特殊酉群
+\newcommand{\PSp}{\operatorname{PSp}}    % 射影辛群
+\newcommand{\dist}{\operatorname{dist}}    % 集合之间的距离,点到集合的距离
+\newcommand{\diam}{\operatorname{diam}}    % 集合的直径
+\newcommand{\osc}{\operatorname{osc}}    % 函数的振幅
+\newcommand{\Homeo}{\operatorname{Homeo}}    % 同胚群
+\newcommand{\conv}{\operatorname{conv}}    % 凸包络
+\newcommand{\epi}{\operatorname{epi}}    % 上境图
+\newcommand{\cone}{\operatorname{cone}}    % 凸锥
+\newcommand{\absconv}{\operatorname{absconv}}    % 闭平衡凸包
+\newcommand{\balconv}{\operatorname{balconv}}    % 平衡凸集
+\newcommand{\core}{\operatorname{core}}    % 代数内部
+\newcommand{\rint}{\operatorname{rint}}    % 相对内部
+\newcommand{\sole}{\operatorname{sole}}    % 基座
+
+% -------- 4.3 分析 --------
+\newcommand{\limit}{\displaystyle\lim}   % 强制使用行间公式样式的极限
+\newcommand{\interior}{\operatorname{int}} % 内部
+\newcommand{\exterior}{\operatorname{ext}} % 外部
+\newcommand{\boundary}{\operatorname{bd}}  % 边界
+\newcommand{\closure}{\operatorname{cl}}   % 闭包
+\newcommand{\supp}{\operatorname{supp}}    % 支集
+\newcommand{\disc}{\operatorname{disc}}    % 判别式/离散
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}    % 微分算子（前面自动留细空）
+% ---- 以下与 Math-Note 符号库统一（2026-11-29，来源 Template/Math-Note/structure.sty）----
+\newcommand{\Comp}{\operatorname{Comp}}    % 连通分支（合并自 General_Topology）
+\newcommand{\Fil}{\operatorname{Fil}}    % 滤子格（合并自 General_Topology）
+\newcommand{\Idl}{\operatorname{Idl}}    % 序理想格（合并自 General_Topology）
+\newcommand{\Sub}{\operatorname{Sub}}    % 子群格（合并自 General_Topology）
+\newcommand{\BProduit}{\yukina@bigop{\mathsf{P}}}    % （合并自 General_Topology）
+\newcommand{\BSomme}{\yukina@bigop{\mathsf{S}}}    % （合并自 General_Topology）
+\newcommand{\Orb}{\operatorname{Orb}}    % 轨道（合并自 General_Topology）
+\newcommand{\T}{\mathbb{T}}    % （合并自 General_Topology）
+\newcommand{\Per}{\operatorname{Per}}    % 周期函数群
+\newcommand{\bal}{\operatorname{bal}}    % 平衡包络
+\newcommand{\balcore}{\operatorname{balcore}}    % 平衡核

@@ -1,0 +1,12 @@
+% references.tex — 引用与超链接（原模块 III）
+% 由 main.tex 在 \usetheme 之后、\makeatletter ... \makeatother 之间 \input 载入（须 XeLaTeX）。
+% 必须先加载主题 Yukina。
+
+% ================================================================
+% [模块 III] 引用与超链接
+% ================================================================
+% hyperref 由 Beamer 内置, 直接用 \ref / \label 即可。
+% 习题引用笔记宏 (与书籍版一致):
+%   模式 1 (独立习题集): 展开为 \ref{note-标签} (跨文档引用);
+%   模式 2 (讲义内嵌)  : 在 main.tex 中 \renewcommand{\noteref}[1]{\ref{#1}} 覆盖。
+\providecommand{\noteref}[1]{\ref{note-#1}}

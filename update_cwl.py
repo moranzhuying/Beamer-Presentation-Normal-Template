@@ -32,7 +32,7 @@ import pathlib
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 
-STRUCTURE = SCRIPT_DIR / "structure.sty"
+STRUCTURE = SCRIPT_DIR / "preamble" / "environments.tex"
 PROJECT_CWL = SCRIPT_DIR / "cwl" / "yukina-beamer.cwl"
 
 # TeXStudio 补全文件位置：按 %APPDATA% 推导，避免写死本机用户名

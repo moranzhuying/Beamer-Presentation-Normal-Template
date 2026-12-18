@@ -1,0 +1,111 @@
+% layout.tex — 宏包加载与主题前置检查（原模块 I）
+% 由 main.tex 在 \usetheme 之后、\makeatletter ... \makeatother 之间 \input 载入（须 XeLaTeX）。
+% 必须先加载主题 Yukina。
+
+% ================================================================
+% structure.sty — 数学演示样式包 (Beamer 版)
+% ----------------------------------------------------------------
+% 与「笔记写作」structure.sty 配套, 由 main.tex 加载 (XeLaTeX 编译)。
+% 须先加载主题: \usetheme[light|dark]{Yukina} (本包使用其颜色宏)。
+%
+% 模块划分:
+%   I.   宏包加载 (数学 / 绘图 / 表格 / 列表 / 代码)
+%   II.  定理与证明环境 (Beamer 原生实现, 语义与书籍版一致)
+%   III. 引用与超链接
+%   IV.  数学符号定义库 (与书籍版完全一致)
+% ================================================================
+
+
+% -------- 0. 前置检查: 必须位于 Yukina 主题之后 --------
+\@ifpackageloaded{beamerthemeYukina}{}{%
+  \PackageError{structure}{%
+    Yukina 主题未加载。请在 \string\usetheme\{Yukina\} 之后加载本包%
+  }{%
+    加载顺序: \string\usetheme\{Yukina\} 先于 \string\RequirePackage\{./structure\}%
+  }%
+}
+
+% ================================================================
+% [模块 I] 宏包加载
+% ================================================================
+
+% -------- 1.1 数学核心宏包 --------
+% amsthm 由 Beamer 内置, 此处不重复加载。
+\RequirePackage{amsmath, amsfonts, amssymb}
+\RequirePackage{bm}          % 粗体数学符号 (\bm)
+\RequirePackage{mathrsfs, stmaryrd, mathtools}
+% stmaryrd 没有粗体字库：不声明的话，\bm{} / \mathbf 落到 stmry 家族时会报
+% Font shape `U/stmry/b/n' undefined，\mathscr 一类的粗体随后悄悄退回常规字形。
+% 让粗体数学版本直接复用常规字形（原先只在 LaTeX_Notes/Algebra 里本地声明，现收进模板）。
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+
+% -------- 1.2 绘图与交换图 --------
+\RequirePackage{tikz}
+\RequirePackage{tikz-cd}
+\RequirePackage{graphicx}
+
+% -------- 1.3 数据绘图 --------
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% -------- 1.4 表格增强 --------
+% 演示中不使用跨页长表格 (longtable) 与浮动标题 (caption/subcaption)。
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{booktabs}    % 三线表 (\toprule / \midrule / \bottomrule)
+
+% -------- 1.5 代码环境 (listings) --------
+\RequirePackage{listings}
+
+% -------- 1.6 直立字体族的上标间距（撇号与括号上标） --------
+% 背景：CM 的直立字体族（\mathbf 用的 cmbx、\mathsf、\mathrm、\mathbb、\mathscr）
+% 不带 italic correction，而数学斜体 cmmi 带。TeX 把上标排在「前字符宽度」之后，
+% 于是 \mathbf{f}^{\prime}、\mathbf{f}^{(1)} 的撇号与左括号都紧贴字母笔画；
+% 同样写法换斜体 $f^{\prime}$ 却留有空隙。
+% 修法：给直立字体命令包一层 —— 参数之后 \futurelet 前瞻，仅当下一个 token 是 ^
+% （上标起始）时插入 \uprightKern。斜体不经过这些命令，因此一字不动；
+% \prime 保持内核原样（\bm{\prime} 照旧可用）。
+% 调整：改 \uprightKern 的值即可（默认 1.5mu；10pt 上标阶约合 0.83pt）。
+% 分级方案下这个值只作用于撇号与左括号，字母/数字上标完全不补，不必再为兼顾两者妥协。
+% 斜体不经过这些命令，始终维持字体自带的 0.78pt。
+\newcommand{\uprightKern}{1.5mu}
+\let\yukina@caret=^
+\def\yukina@uprightpeek{\futurelet\yukina@peektok\yukina@uprighttest}
+\def\yukina@uprighttest{%
+  \ifx\yukina@peektok\yukina@caret
+    \expandafter\yukina@readsup
+  \fi}
+% 把上标内容整个读进来，按**首 token** 分级：
+%   以 \prime 或 ( 开头 → 插 kern；字母、数字、负号等 → 原样重建，不插。
+% 于是 \mathbf{f}^{\prime}、\mathbf{f}^{(1)} 的撇号与括号离开笔画，而
+% \mathbb{R}^{n}、\mathbf{A}^{-1}、\mathbf{f}^{2} 一个像素都不动。
+% 夹下标的情形（\mathbf{f}_{i}^{\prime}）无需处理：下标本身占据水平宽度，
+% 上标起点已在下标之后，撇号本来就不贴 f（实测间距 3.33pt）。
+\def\yukina@readsup^#1{\yukina@sift#1\yukina@siftend^{#1}}
+\def\yukina@sift{\futurelet\yukina@sifttok\yukina@sift@a}
+\def\yukina@sift@a{%
+  \ifx\yukina@sifttok\prime
+    \mkern\uprightKern
+  \else
+    \ifx\yukina@sifttok(
+      \mkern\uprightKern
+    \fi
+  \fi
+  \yukina@eatall}
+\def\yukina@eatall#1\yukina@siftend{}
+% 不能直接 \renewcommand 这些命令：LaTeX 的 math alphabet 命令体按**名字引用自身**，
+% 覆盖后报「Math alphabet identifier \mathbf is undefined in math version normal」，
+% 且字形会退成数学斜体（实测）。故另声明独立 alphabet，字体参数照原样取。
+% 实测（本机 ctexbook + XeLaTeX）：\mathbf=TU/lmr/b/n、\mathsf=TU/lmss/m/n、
+% \mathrm=TU/lmr/m/n、\mathbb=U/msb/m/n、\mathscr=U/rsfs/m/n。
+\DeclareMathAlphabet{\yukina@uprightbf}{\encodingdefault}{\rmdefault}{\bfdefault}{n}
+\DeclareMathAlphabet{\yukina@uprightsf}{\encodingdefault}{\sfdefault}{m}{n}
+\DeclareMathAlphabet{\yukina@uprightrm}{\encodingdefault}{\rmdefault}{m}{n}
+\DeclareMathAlphabet{\yukina@uprightbb}{U}{msb}{m}{n}
+\DeclareMathAlphabet{\yukina@uprightscr}{U}{rsfs}{m}{n}
+\protected\def\mathbf#1{\yukina@uprightbf{#1}\yukina@uprightpeek}
+\protected\def\mathsf#1{\yukina@uprightsf{#1}\yukina@uprightpeek}
+\protected\def\mathrm#1{\yukina@uprightrm{#1}\yukina@uprightpeek}
+\protected\def\mathbb#1{\yukina@uprightbb{#1}\yukina@uprightpeek}
+\protected\def\mathscr#1{\yukina@uprightscr{#1}\yukina@uprightpeek}

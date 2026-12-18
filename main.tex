@@ -12,7 +12,12 @@
 \usetheme[light]{Yukina}   % 深浅模式二选一: light / dark
 
 
-\usepackage{./structure}   % 数学宏包 + 定理环境 + 符号库
+\makeatletter
+\input{./preamble/layout}
+\input{./preamble/environments}
+\input{./preamble/references}
+\input{./preamble/macros}
+\makeatother
 \usepackage{quiver}        % 交换图 (q.uiver.app)
 
 \title[Beamer 模板测试]{\textbf{一个简单的 Beamer 模板}}

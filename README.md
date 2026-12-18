@@ -8,9 +8,9 @@
 .
 ├── main.tex              # 主文件：加载主题/宏包，汇总各节帧
 ├── beamerthemeYukina.sty # 主题：配色、字体、帧模板（进度条/frametitle/itemize）
-├── structure.sty         # 样式包：数学宏包、定理环境、符号库
+├── preamble/             # 样式组件：layout / environments / references / macros
 ├── quiver.sty            # 交换图支持（与「笔记写作」相同）
-├── update_cwl.py         # 从 structure.sty 生成 TeXStudio 环境补全（可选）
+├── update_cwl.py         # 从 preamble/environments.tex 生成 TeXStudio 环境补全（可选）
 ├── cwl/                  # 生成的补全文件 yukina-beamer.cwl
 ├── Content/              # 内容目录（三层: 节 → 小节 → 帧文件）
 │   ├── 01_Test_Section/  # 第一节
@@ -73,7 +73,7 @@
 
 ### 4. 数学符号库与交换图
 
-* `structure.sty` 模块 IV 的符号库（`\N \Z \Q \R \C`、`\Hom \End \Aut`、`\GL \SL \SO` 等）与「笔记写作」完全一致，直接复用；
+* `preamble/macros.tex` 的符号库（`\N \Z \Q \R \C`、`\Hom \End \Aut`、`\GL \SL \SO` 等）与「笔记写作」完全一致，直接复用；
 * `quiver.sty` 支持 q.uiver.app 导出的交换图。
 
 从外部素材改写时，箭头—节点型数学图（交换图、范畴图、拉回/推出方块等）一律用 `tikz-cd` 重建，不用截图替代；保留节点次序、每条箭头的起讫、标签及其所在侧与箭头样式。普通插图优先从清晰来源裁取。含 `tikzcd` 或 verbatim/listings 的帧须标记 `[fragile]`（见下文「Beamer 使用要点」）。
@@ -162,7 +162,7 @@ cp beamerthemeYukina.sty ~/texmf/tex/latex/beamer/themes/theme/
 
 | 「笔记写作」 | 本模板 |
 |------|------|
-| `ctexbook` + `structure.sty` | `ctexbeamer` + `beamerthemeYukina.sty` + `structure.sty` |
+| `ctexbook` + `preamble/` 组件 | `ctexbeamer` + `beamerthemeYukina.sty` + `preamble/` 组件 |
 | tcolorbox 定理环境（breakable） | Beamer 原生盒子（支持 overlay，每帧一页） |
 | titlesec / fancyhdr / geometry | `\setbeamertemplate` / `\setbeamercolor` / `\setbeamerfont` |
 | cleveref（\cref） | Beamer 内置 \ref（演示中引用需求弱） |
@@ -174,7 +174,7 @@ cp beamerthemeYukina.sty ~/texmf/tex/latex/beamer/themes/theme/
 
 - 只管演示稿排版与主题；课程内容、讲稿文字与图片素材由使用者提供。
 - 依赖 TeX Live（XeLaTeX）与 ctex、beamer 等宏包；主题缺字体时编译结果不可作为成品。
-- 与 `Template/Math-Note` 共用定理环境语义，但 `structure.sty` 等文件独立，跨模板不直接覆盖。
+- 与 `Template/Math-Note` 共用定理环境语义，但 `preamble/` 等文件独立，跨模板不直接覆盖。
 
 ## 更新日志
 
