@@ -1,6 +1,6 @@
 # TeXStudio completion entries for Beamer template by Yukina.
-# 由 update_cwl.py 从 structure.sty 自动生成, 请勿手改。
-# 环境名与「笔记写作」模板一致: \begin{env}{标题}{label} ... \end{env}
+# 由 update_cwl.py 从 preamble/environments.tex 自动生成, 请勿手改。
+# 环境名与 Math-Note 模板一致: \begin{env}{标题}{label} ... \end{env}
 
 \begin{definition}{title}{label}#T
 \end{definition}#T
