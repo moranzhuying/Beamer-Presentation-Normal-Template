@@ -174,7 +174,7 @@ cp beamerthemeYukina.sty ~/texmf/tex/latex/beamer/themes/theme/
 
 - 只管演示稿排版与主题；课程内容、讲稿文字与图片素材由使用者提供。
 - 依赖 TeX Live（XeLaTeX）与 ctex、beamer 等宏包；主题缺字体时编译结果不可作为成品。
-- 与 `Template/Math-Note` 共用定理环境语义，但 `preamble/` 等文件独立，跨模板不直接覆盖。
+- 与 `Learning/LaTeXTemplate/Math-Note` 共用定理环境语义，但 `preamble/` 等文件独立，跨模板不直接覆盖。
 
 ## 更新日志
 
