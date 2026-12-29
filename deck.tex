@@ -1,0 +1,18 @@
+% 各输出入口通过这两个路径共享课件；demo.tex 指向完整示范。
+\providecommand{\YukinaMetadata}{./config/metadata}
+\providecommand{\YukinaContent}{./Content/index}
+\input{./config/theme}
+
+\makeatletter
+\input{./preamble/layout}
+\input{./preamble/environments}
+\input{./preamble/references}
+\input{./preamble/macros}
+\makeatother
+\usepackage{quiver}
+
+\input{\YukinaMetadata}
+\begin{document}
+\frame{\titlepage}
+\input{\YukinaContent}
+\end{document}

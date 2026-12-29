@@ -1,0 +1,55 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemeYukina}[Yukina palette]
+
+% -------- 2.1 学术 11 色 (与「笔记写作」4.2 节一致) --------
+% 蓝:定义  靛蓝:公理/元定理  青:假设  红:定理/警示
+% 橙:引理/算法  紫:命题/分析  绿:推论/例  茶:准则/约定
+% 黄:提示/注意  品红:习题  灰:证明/回答/注记/代码
+\definecolor{mainblue}{RGB}{25, 95, 170}
+\definecolor{mainindigo}{RGB}{65, 75, 160}
+\definecolor{mainteal}{RGB}{0, 125, 140}
+\definecolor{mainred}{RGB}{180, 45, 55}
+\definecolor{mainorange}{RGB}{210, 100, 25}
+\definecolor{mainpurple}{RGB}{115, 70, 155}
+\definecolor{maingreen}{RGB}{40, 125, 75}
+\definecolor{mainbrown}{RGB}{145, 90, 45}
+\definecolor{mainyellow}{RGB}{195, 135, 0}
+\definecolor{mainmagenta}{RGB}{190, 55, 95}
+\definecolor{maingray}{RGB}{80, 80, 80}
+
+% -------- 2.2 页面背景 / 文字 / 强调色 --------
+\ifyukinadark
+    \definecolor{backgroundcolor}{RGB}{22, 26, 34}      % 深蓝黑背景
+    \definecolor{textcolor}{RGB}{226, 230, 238}         % 浅灰文字
+    \definecolor{accentcolor}{RGB}{125, 180, 235}       % 亮蓝强调
+    \newcommand{\yukinac}[1]{#1!75!white}               % 主色亮化 (标题用)
+    \newcommand{\yukinabg}[1]{#1!30!backgroundcolor}    % 盒底: 主色混背景
+    \newcommand{\yukinaline}[1]{#1!40!backgroundcolor}  % 细线: 主色混背景
+\else
+    \definecolor{backgroundcolor}{RGB}{255, 255, 255}   % 白底
+    \definecolor{textcolor}{RGB}{30, 30, 30}            % 深灰文字
+    \definecolor{accentcolor}{RGB}{25, 95, 170}         % mainblue
+    \newcommand{\yukinac}[1]{#1}                        % 主色原样
+    \newcommand{\yukinabg}[1]{#1!7!white}               % 盒底: 主色!7!白
+    \newcommand{\yukinaline}[1]{#1!35!white}            % 细线: 主色!35!白
+\fi
+
+% -------- 2.3 Beamer 颜色映射 --------
+\setbeamercolor{background canvas}{bg=backgroundcolor}
+\setbeamercolor{normal text}{fg=textcolor}
+\setbeamercolor{structure}{fg=accentcolor}
+\setbeamercolor{frametitle}{fg=textcolor}
+\setbeamercolor{framesubtitle}{fg=textcolor!70!backgroundcolor}
+\setbeamercolor{title}{fg=accentcolor}
+\setbeamercolor{author}{fg=textcolor}
+\setbeamercolor{date}{fg=textcolor}
+\setbeamercolor{institute}{fg=textcolor}
+\setbeamercolor{footline}{fg=textcolor!55!backgroundcolor}
+\setbeamercolor{item}{fg=accentcolor}
+\setbeamercolor{caption name}{fg=accentcolor}
+\setbeamercolor{section in head/foot}{fg=accentcolor}            % 导航: 当前节
+\setbeamercolor{section in head/foot shaded}{fg=textcolor!45!backgroundcolor}  % 导航: 其他节
+\setbeamercolor{section in toc}{fg=textcolor}
+\setbeamercolor{section in toc shaded}{fg=textcolor!60!backgroundcolor}
+\setbeamercolor{subsection in toc}{fg=textcolor!75!backgroundcolor}
+

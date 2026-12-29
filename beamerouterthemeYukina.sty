@@ -1,0 +1,74 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeYukina}[Yukina frame title and footer]
+
+% -------- 4.1 frametitle: 左侧竖色条 + 标题 + 底部细线 --------
+\defbeamertemplate{frametitle}{yukina}{%
+  \noindent\vrule width 3pt height 1.3em depth 0.3em\hskip 8pt%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par%
+  \ifx\insertframesubtitle\empty\else
+    \vskip 2pt
+    \hskip 11pt{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}\par
+  \fi
+  \vskip 3pt
+  {\color{\yukinaline{accentcolor}}\hrule height 0.6pt}%
+  \vskip 6pt
+}
+\setbeamertemplate{frametitle}[yukina]
+
+% -------- 4.2 footline: 作者信息 (居中) + 进度条 --------
+% 结构 (自下而上):
+%   行 2 作者信息 : 作者 · 单位 · 日期 (均自动省略为空项) 居中, 右端页码 n/N;
+%   行 1 进度条   : 按 当前帧/总帧 比例填充主题色。
+% 说明: 页脚不再显示章节导航 (如需要可恢复 \insertsectionnavigationhorizontal)。
+\newif\ifyukina@shown
+\newsavebox{\yukina@footmeta}
+\newsavebox{\yukina@footnumber}
+\newlength{\yukina@footwidth}
+\newcommand{\yukina@show}[1]{%
+  \ifyukina@shown\ \textbar\ \fi
+  #1\yukina@showntrue
+}
+\defbeamertemplate{footline}{yukina}{%
+  % -- 行 2: 元信息限宽居中，页码独立保留原字号与右边距 --
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex]{footline}%
+    \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+    \sbox{\yukina@footnumber}{\insertframenumber/\inserttotalframenumber}%
+    \sbox{\yukina@footmeta}{%
+      \yukina@shownfalse
+      \ifx\beamer@shortauthor\empty\else\yukina@show{\insertshortauthor}\fi
+      \ifcsname beamer@shortinstitute\endcsname
+        \ifx\beamer@shortinstitute\empty\else\yukina@show{\insertshortinstitute}\fi
+      \fi
+      \ifx\beamer@shortdate\empty\else\yukina@show{\insertshortdate}\fi
+    }%
+    % 两侧对称预留页码宽度，元信息仍相对整页居中；超宽时等比缩小。
+    \setlength{\yukina@footwidth}{\dimexpr\paperwidth-32pt-2\wd\yukina@footnumber\relax}%
+    \hbox to \paperwidth{%
+      \hskip\dimexpr16pt+\wd\yukina@footnumber\relax
+      \hbox to \yukina@footwidth{\hfil
+        \ifdim\wd\yukina@footmeta>\yukina@footwidth
+          \resizebox{\yukina@footwidth}{!}{\usebox{\yukina@footmeta}}%
+        \else
+          \usebox{\yukina@footmeta}%
+        \fi
+      \hfil}%
+      \hskip 8pt
+      \usebox{\yukina@footnumber}%
+      \hskip 8pt
+    }%
+  \end{beamercolorbox}%
+  % -- 行 1: 进度条 --
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt]{progress bar}%
+    \hbox to \paperwidth{%
+      \color{\yukinac{accentcolor}}%
+      \leaders\hrule height 2pt\hskip\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax
+      \color{\yukinaline{accentcolor}}%
+      \leaders\hrule height 2pt\hfill
+    }%
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{footline}[yukina]
+
+% -------- 4.4 导航符号: 隐藏 (右下角图标不需要时) --------
+\setbeamertemplate{navigation symbols}{}
+

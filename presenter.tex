@@ -1,0 +1,7 @@
+\documentclass[aspectratio=169,10pt]{ctexbeamer}
+
+\usepackage{pgfpages}
+\setbeameroption{show notes on second screen=right}
+% 左侧已经显示整幅幻灯片，右侧留给提纲和讲者备注。
+\renewcommand{\insertslideintonotes}[1]{\rule{0pt}{#1\paperheight}}
+\input{./deck}

@@ -1,0 +1,90 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeYukina}[Yukina content templates]
+
+% -------- 4.3 目录帧编号 (1. 基础帧 / 1.1 基础排版) --------
+% 注意: section 用 sections numbered, subsection 需用 subsections numbered 才有编号。
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}[subsections numbered]
+
+% -------- 4.4 itemize: 沿用笔记模板符号 ◆ ▷ ∗ --------
+\setbeamertemplate{itemize item}{$\diamond$}
+\setbeamertemplate{itemize subitem}{$\triangleright$}
+\setbeamertemplate{itemize subsubitem}{$\ast$}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+\setbeamertemplate{enumerate subsubitem}{\insertsubsubenumlabel.}
+
+% -------- 4.5 标题页: 居中, 标题主色; 作者/日期/机构为空时自动省略 --------
+% 判空不能一律用 \ifx...\empty:
+%   \insertdate 、\insertinstitute 在字段为空时确为空宏 (beamer 显式 \def 成 {});
+%   但 \insertauthor 不是——beamer 把它定义成
+%       \def\inst{\beamer@insttitle}\def\and{\beamer@andtitle}#2
+%   即使 #2 为空, 宏体里那两个 \def 仍在, 所以 \ifx\insertauthor\empty 恒为假,
+%   作者为空时也照旧留出 1.2em 竖向间距。
+% 故三个字段统一改用「内容盒宽度是否为 0」判空; 测宽盒里把 \\ 置为 \relax 以容忍
+% 作者/机构里的 \and 换行 (空字段不含 \and, 宽度必为 0, 不会误判)。
+% 标题页只看完整字段 (作者/机构全名), 短字段仅决定页脚是否显示, 两者互不影响。
+\newsavebox{\yukina@titlefield}
+\defbeamertemplate{title page}{yukina}{%
+  \centering
+  \vfill
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+  \sbox{\yukina@titlefield}{\let\\\relax\usebeamerfont{author}\insertauthor}%
+  \ifdim\wd\yukina@titlefield>\z@
+    \vskip 1.2em
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+  \fi
+  \sbox{\yukina@titlefield}{\let\\\relax\usebeamerfont{date}\insertdate}%
+  \ifdim\wd\yukina@titlefield>\z@
+    \vskip 0.6em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+  \fi
+  \sbox{\yukina@titlefield}{\let\\\relax\usebeamerfont{institute}\insertinstitute}%
+  \ifdim\wd\yukina@titlefield>\z@
+    \vskip 0.6em
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+  \fi
+  \vfill
+}
+\setbeamertemplate{title page}[yukina]
+
+% -------- 4.6 图片标题: 小字号, 名称主色 --------
+\setbeamertemplate{caption}{\insertcaption}
+
+% -------- 4.7 部分/节/小节标题帧: 各层级开头自动插入, 显示编号 --------
+% 不需要某级标题帧时, 在 main.tex 导言区写对应 \AtBeginXXX{} 即可关闭。
+
+% -- Part 标题帧: 第 1 部分 标题 --
+% 注意: \AtBeginPart 不支持 [] 可选参数 (与 AtBeginSection/AtBeginSubsection 不同)。
+\AtBeginPart{%
+  \begin{frame}[plain,noframenumbering]
+    \centering
+    \vfill
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{structure}%
+     第\insertpartnumber 部分\quad\insertpart\par}
+    \vfill
+  \end{frame}
+}
+
+% -- Section 标题帧: 1. 标题 --
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \centering
+    \vfill
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{structure}%
+     \insertsectionnumber.\quad\insertsectionhead\par}
+    \vfill
+  \end{frame}
+}
+
+% -- Subsection 标题帧: 1.1 标题 --
+\AtBeginSubsection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \centering
+    \vfill
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{structure}%
+     \insertsectionnumber.\insertsubsectionnumber\quad\insertsubsectionhead\par}
+    \vfill
+  \end{frame}
+}
+

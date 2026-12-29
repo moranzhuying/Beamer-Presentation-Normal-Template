@@ -15,6 +15,7 @@
 *.xdv
 *.listing
 *.pdf
+/tmp/build/
 
 # === Beamer 特有产物 ===
 *.nav
