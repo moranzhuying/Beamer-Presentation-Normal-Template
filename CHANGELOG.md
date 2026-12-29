@@ -2,7 +2,7 @@
 
 本文件记录对本项目有意义的变更。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。
 
-## [2026-12-25]
+## [2026-12-29]
 
 ### 新增
 
