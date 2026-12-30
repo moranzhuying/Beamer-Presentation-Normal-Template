@@ -1,4 +1,4 @@
-# 更新日志 (ChangeLog)
+# Beamer-Presentation-Normal · 更新日志
 
 本文件记录对本项目有意义的变更。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。
 
@@ -67,7 +67,6 @@
 * **撇号与前字符的间距**
     * 重定义 `'` 与 `\prime`，在撇号前插入 `\primeKern`。
 
-
 ### 2026-10-10 更新概览
 
 统一文档命名：更新日志由 `ChangeLog.md` 改名为 `CHANGELOG.md`，`README.md` 内的引用同步。
@@ -94,7 +93,6 @@
 #### 其他
 
 * 本次「定理环境清单改用英文环境名」的做法与 ctexbook 版、ctexart 版保持统一。
-
 
 ### 2026-08-27 更新概览
 
